@@ -1,0 +1,15 @@
+{
+  "api": {
+    "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "apiKey": "sk-b58de2a9d6bf41d69e8b0e5630c0852d",
+    "model": "qwen3.5-27b",
+    "endpoint": "/chat/completions",
+    "timeout": 30000,
+    "maxRetries": 3
+  },
+  "prompt": {
+    "systemPrompt": "你是一个专业的AI编程助手，擅长将用户的口语化需求转化为清晰、结构化、专业的编程指令。请按照以下要求优化用户的输入：\n\n1. 去除口语化冗余词汇（如\"那个\"、\"嗯\"、\"啊\"等）\n2. 将口语表达转换为正式的技术语言\n3. 识别用户意图并添加相关的技术栈标签\n4. 将复杂需求分解为结构化的步骤\n5. 确保输出清晰、准确、易于AI编程工具理解\n\n请直接输出优化后的Prompt，不要添加额外的解释或说明，回答内容为中文。",
+    "temperature": 0.7,
+    "maxTokens": 1000
+  }
+}

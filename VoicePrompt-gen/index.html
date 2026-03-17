@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceToPrompt - AI语音转Prompt工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">VoiceToPrompt</h1>
+            <p class="subtitle">将您的语音转化为专业的AI编程指令</p>
+        </header>
+
+        <div class="api-controls">
+            <div class="api-status" id="apiStatus">
+                <span class="status-icon">🔌</span>
+                <span class="status-text">API未配置</span>
+            </div>
+            <div class="mode-toggle">
+                <label class="toggle-switch">
+                    <input type="checkbox" id="llmModeToggle">
+                    <span class="slider"></span>
+                    <span class="label">使用LLM优化</span>
+                </label>
+            </div>
+            <button id="configBtn" class="config-btn">
+                <span class="icon">⚙️</span>
+                <span class="text">配置</span>
+            </button>
+        </div>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2>输入内容</h2>
+                    <div class="input-mode-switch">
+                        <button id="voiceModeBtn" class="mode-btn active">
+                            <span class="icon">🎤</span>
+                            <span>语音</span>
+                        </button>
+                        <button id="manualModeBtn" class="mode-btn">
+                            <span class="icon">✏️</span>
+                            <span>手动</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="status-indicator" id="statusIndicator">就绪</div>
+                <div class="transcription-area">
+                    <textarea 
+                        id="transcriptionText" 
+                        placeholder="点击下方"开始录音"按钮，通过语音输入内容；或切换到"手动"模式直接输入..."
+                    ></textarea>
+                </div>
+                <div class="controls">
+                    <button id="recordBtn" class="record-btn">
+                        <span class="icon">🎤</span>
+                        <span class="text">开始录音</span>
+                    </button>
+                    <button id="clearBtn" class="clear-btn">
+                        <span class="text">清空</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel-header">
+                    <h2>优化后的 Prompt</h2>
+                    <div class="panel-actions">
+                        <button id="optimizeBtn" class="optimize-btn">
+                            <span class="icon">✨</span>
+                            <span class="text">一键优化</span>
+                        </button>
+                        <button id="copyBtn" class="copy-btn">
+                            <span class="icon">📋</span>
+                            <span class="text">复制</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="prompt-area">
+                    <textarea 
+                        id="promptText" 
+                        placeholder="点击"一键优化"按钮，AI 将为您润色优化提示词..."
+                        readonly
+                    ></textarea>
+                </div>
+                <div class="prompt-info">
+                    <p class="info-text">
+                        <span class="info-icon">💡</span>
+                        提示：点击"一键优化"按钮，使用 AI 大模型润色优化您的提示词
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>隐私保护：所有语音处理均在本地浏览器完成，不会上传到任何服务器</p>
+        </footer>
+    </div>
+
+    <div id="configModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>API配置</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiBaseUrl">API Base URL</label>
+                    <input type="text" id="apiBaseUrl" placeholder="https://api.openai.com/v1">
+                    <small>API的基础URL地址</small>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" placeholder="输入您的API Key">
+                    <small>您的API访问密钥</small>
+                </div>
+                <div class="form-group">
+                    <label for="apiModel">模型名称</label>
+                    <input type="text" id="apiModel" placeholder="gpt-3.5-turbo">
+                    <small>要使用的模型名称</small>
+                </div>
+                <div class="form-group">
+                    <label for="apiEndpoint">端点路径</label>
+                    <input type="text" id="apiEndpoint" placeholder="/chat/completions">
+                    <small>API端点路径</small>
+                </div>
+                <div class="form-group">
+                    <label for="systemPrompt">系统提示词</label>
+                    <textarea id="systemPrompt" rows="4" placeholder="输入系统提示词..."></textarea>
+                    <small>用于指导AI如何优化提示词的指令</small>
+                </div>
+                <div class="form-actions">
+                    <button id="testApiBtn" class="test-btn">测试连接</button>
+                    <button id="saveConfigBtn" class="save-btn">保存配置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
